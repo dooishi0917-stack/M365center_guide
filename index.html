@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Microsoft 365 管理センター 総合マスターガイド（Pro版）</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ 
+            startOnLoad: true, 
+            theme: 'default',
+            securityLevel: 'loose',
+            themeVariables: {
+                fontFamily: 'system-ui, sans-serif',
+                primaryColor: '#f1f5f9',
+                primaryBorderColor: '#cbd5e1'
+            }
+        });
+    </script>
+
+    <style>
+        body { font-family: 'Segoe UI', 'Hiragino Kaku Gothic ProN', Meiryo, sans-serif; }
+        
+        /* サービス別カラー定義 */
+        .color-m365 { color: #0078D4; } 
+        .color-entra { color: #0072C6; }
+        .color-exchange { color: #0078D4; }
+        .color-teams { color: #6264A7; }
+        .color-sharepoint { color: #036C70; }
+        .color-defender { color: #00A4EF; }
+        .color-purview { color: #4B53BC; }
+        
+        /* スクロールバー装飾 */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* サイドバー固定用 */
+        .sidebar-height { height: calc(100vh - 4rem); }
+        
+        /* アコーディオンアニメーション */
+        .accordion-content { transition: max-height 0.3s ease-in-out, opacity 0.3s ease-in-out; max-height: 0; opacity: 0; overflow: hidden; }
+        .accordion-content.open { max-height: 2000px; opacity: 1; overflow: visible; }
+        
+        /* フロー用タブアニメーション */
+        .flow-content { display: none; opacity: 0; transition: opacity 0.4s ease; }
+        .flow-content.active { display: block; opacity: 1; }
+        
+        /* プロ用Tipsのハイライト */
+        .pro-tip { background: linear-gradient(135deg, #fdfbfb 0%, #ebedee 100%); border-left: 4px solid #f59e0b; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-blue-200">
+
+    <header class="bg-white border-b border-slate-200 h-16 fixed top-0 w-full z-50 shadow-sm flex items-center justify-between px-6">
+        <div class="flex items-center gap-3">
+            <i class="fab fa-microsoft text-2xl" style="color: #0078D4;"></i>
+            <h1 class="text-xl font-bold text-slate-800">Microsoft 365 運用マスターガイド <span class="text-sm font-normal text-slate-500 hidden sm:inline-block ml-2">管理者向け 2時間集中勉強会資料（Pro Edition）</span></h1>
+        </div>
+        <div class="flex items-center gap-4">
+            <button onclick="window.print()" class="text-slate-500 hover:text-slate-700 flex items-center gap-2 text-sm font-medium transition-colors">
+                <i class="fas fa-print"></i> <span class="hidden sm:inline">資料を印刷</span>
+            </button>
+            <div class="h-8 w-8 rounded-full bg-slate-800 flex items-center justify-center text-amber-400 font-bold border border-slate-700 cursor-help" title="IT管理者様">
+                <i class="fas fa-user-ninja text-sm"></i>
+            </div>
+        </div>
+    </header>
+
+    <div class="flex pt-16 h-screen">
+        
+        <aside class="w-64 bg-slate-50 border-r border-slate-200 hidden md:block fixed sidebar-height overflow-y-auto pb-10">
+            <nav class="p-6 space-y-6">
+                <div>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">1. 導入・コンセプト</h3>
+                    <ul class="space-y-1">
+                        <li><a href="#concept" class="nav-link block text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-md transition-colors font-medium">窓口の考え方</a></li>
+                        <li><a href="#architecture" class="nav-link block text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-md transition-colors font-medium">全体相関図</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">2. 各管理センターの全貌</h3>
+                    <ul class="space-y-1">
+                        <li><a href="#centers" class="nav-link block text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-md transition-colors font-medium">詳細設定カタログ（洗い出し） <span class="ml-1 bg-amber-100 text-amber-700 text-[10px] px-1 rounded">NEW</span></a></li>
+                        <li><a href="#security" class="nav-link block text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-md transition-colors font-medium">セキュリティ・監査(Purview)</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">3. 運用実践・フロー</h3>
+                    <ul class="space-y-1">
+                        <li><a href="#roles" class="nav-link block text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-md transition-colors font-medium">権限レベル別 日常業務マップ</a></li>
+                        <li><a href="#workflow" class="nav-link block text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-md transition-colors font-medium">業務フロー（導入/異動/退職等）</a></li>
+                        <li><a href="#audits" class="nav-link block text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-md transition-colors font-medium">定期監査と運用サイクル <span class="ml-1 bg-amber-100 text-amber-700 text-[10px] px-1 rounded">PRO</span></a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3">4. リファレンス</h3>
+                    <ul class="space-y-1">
+                        <li><a href="#faq" class="nav-link block text-sm text-slate-600 hover:text-blue-600 hover:bg-blue-50 px-3 py-2 rounded-md transition-colors font-medium">実業務 逆引き辞典</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </aside>
+
+        <main class="flex-1 md:ml-64 bg-white p-6 md:p-12 overflow-y-auto h-full scroll-smooth">
+            <div class="max-w-5xl mx-auto space-y-24 pb-32">
+
+                <section id="concept" class="scroll-mt-24">
+                    <div class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full mb-3">Chapter 1</div>
+                    <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">なぜ管理センターは複数あるのか？（総合案内と専門部署）</h2>
+                    
+                    <div class="grid md:grid-cols-2 gap-8 items-center">
+                        <div class="space-y-5 text-slate-600 leading-relaxed text-lg">
+                            <p>
+                                M365を導入して最初に戸惑うのが、「設定画面（管理センター）が多すぎる」ということです。しかし、基本設計は<strong>「市役所の窓口」</strong>をイメージすると非常にシンプルです。
+                            </p>
+                            <div class="bg-slate-50 p-6 rounded-xl border border-slate-200 shadow-sm relative overflow-hidden">
+                                <div class="absolute top-0 left-0 w-1 h-full bg-blue-500"></div>
+                                <p class="mb-3"><strong class="text-slate-800 text-xl"><i class="fas fa-building text-blue-500 mr-2"></i>Microsoft 365 管理センター ＝「総合案内」</strong></p>
+                                <p class="text-sm">ユーザーの作成、パスワード変更、ライセンス付与など、<strong>日常業務の約80%</strong>はここだけで完結します。まずはここだけ触れれば大丈夫です。</p>
+                            </div>
+                            <p>
+                                「社外との通信を制御したい」「メールのスパム設定を変えたい」など、総合案内では対応しきれない複雑な設定が必要になった時だけ、<strong>左メニューの「… すべてを表示」から各専門部署の扉を開く</strong>、という順序で考えましょう。
+                            </p>
+                        </div>
+                        <div class="bg-blue-50 rounded-2xl p-8 flex flex-col items-center justify-center border border-blue-100 shadow-inner">
+                            <img src="https://placehold.co/400x300/e0f2fe/0369a1?text=M365+Admin+Portal%5Cn(Dashboard)" alt="M365 Dashboard Concept" class="rounded-lg shadow-md mb-6 w-full object-cover opacity-80 mix-blend-multiply">
+                            <div class="bg-white px-4 py-3 rounded-lg shadow-sm border border-slate-200 text-sm text-slate-700 flex items-start gap-3 w-full">
+                                <i class="fas fa-exclamation-triangle text-amber-500 mt-1"></i>
+                                <div>
+                                    <span class="font-bold block mb-1">【初心者の罠】 メニューが隠れている！</span>
+                                    左側メニューは初期状態では隠れています。一番下の<strong>「… すべてを表示」</strong>をクリックする癖をつけましょう。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="architecture" class="scroll-mt-24">
+                    <div class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full mb-3">Chapter 2</div>
+                    <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">管理センター 全体相関図</h2>
+                    
+                    <div class="bg-slate-50 rounded-2xl shadow-sm p-2 md:p-8 border border-slate-200 overflow-x-auto">
+                        <div class="mermaid flex justify-center">
+                            flowchart TB
+                                %% ノード定義
+                                M365("<b>Microsoft 365 管理センター</b><br/><span style='font-size:12px;color:#555;'>すべての入り口・総合窓口</span>")
+                                
+                                subgraph 専門管理センター群
+                                    direction LR
+                                    Entra("<b>Microsoft Entra</b><br/><span style='font-size:11px'>ID・認証・アクセス権</span>")
+                                    Exchange("<b>Exchange</b><br/><span style='font-size:11px'>メール・予定表・スパム</span>")
+                                    Teams("<b>Teams</b><br/><span style='font-size:11px'>チャット・会議・通話</span>")
+                                    SharePoint("<b>SharePoint</b><br/><span style='font-size:11px'>ファイル・サイト</span>")
+                                end
+
+                                subgraph セキュリティと監査基盤
+                                    direction LR
+                                    Defender("<b>Microsoft Defender</b><br/><span style='font-size:11px'>脅威防御・マルウェア対策</span>")
+                                    Purview("<b>Microsoft Purview</b><br/><span style='font-size:11px'>監査ログ・データ保護</span>")
+                                end
+
+                                %% リンク
+                                M365 ==> |アカウント・認証の<br>高度な設定| Entra
+                                M365 ==> |メール環境の<br>詳細設定| Exchange
+                                M365 ==> |連携・ポリシー設定| Teams
+                                M365 ==> |容量・共有設定| SharePoint
+                                
+                                Entra -.-> |サインイン情報・連携| Defender
+                                Exchange -.-> |操作ログの連携| Purview
+                                SharePoint -.-> |操作ログの連携| Purview
+
+                                %% スタイル
+                                style M365 fill:#0078D4,stroke:#005A9E,stroke-width:2px,color:#fff
+                                style Entra fill:#fff,stroke:#0072C6,stroke-width:2px
+                                style Exchange fill:#fff,stroke:#0078D4,stroke-width:2px
+                                style Teams fill:#fff,stroke:#6264A7,stroke-width:2px
+                                style SharePoint fill:#fff,stroke:#036C70,stroke-width:2px
+                                style Defender fill:#fff,stroke:#00A4EF,stroke-width:2px,stroke-dasharray: 5 5
+                                style Purview fill:#fff,stroke:#4B53BC,stroke-width:2px,stroke-dasharray: 5 5
+                        </div>
+                    </div>
+                </section>
+
+                <section id="centers" class="scroll-mt-24">
+                    <div class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full mb-3">Chapter 3</div>
+                    <h2 class="text-3xl font-bold text-slate-800 mb-2 border-b pb-4">専門管理センター 機能洗い出しカタログ</h2>
+                    <p class="text-slate-600 mb-8 text-lg">各管理センターに潜む「設定可能なすべてのカテゴリ」を洗い出しました。実務で設定画面を探す際のリファレンスマップとして活用してください。</p>
+                    
+                    <div class="space-y-8">
+                        
+                        <div class="bg-white border-2 border-[#0078D4] rounded-xl shadow-md overflow-hidden relative">
+                            <div class="bg-[#0078D4] text-white p-4 flex items-center gap-4">
+                                <i class="fas fa-building text-3xl opacity-80"></i>
+                                <div>
+                                    <h3 class="font-bold text-2xl">Microsoft 365 管理センター（総合窓口）</h3>
+                                    <p class="text-blue-100 text-sm">組織の土台設定と、日々のユーザー・ライセンス・請求管理を一元化する場所</p>
+                                </div>
+                            </div>
+                            <div class="p-6 grid grid-cols-1 md:grid-cols-3 gap-6">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-users text-[#0078D4] mr-2"></i>ユーザーとグループ管理</h4>
+                                    <ul class="text-sm text-slate-600 space-y-2">
+                                        <li>・ユーザーの新規作成/削除/復元</li>
+                                        <li>・パスワードのリセット強制</li>
+                                        <li>・ユーザー情報の更新（役職、上司等）</li>
+                                        <li>・退職者のサインインブロック</li>
+                                        <li>・M365グループの作成とメンバー管理</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-credit-card text-[#0078D4] mr-2"></i>課金とライセンス</h4>
+                                    <ul class="text-sm text-slate-600 space-y-2">
+                                        <li>・ライセンスの追加購入/解約</li>
+                                        <li>・ユーザーへのライセンス割り当て</li>
+                                        <li>・支払い方法（クレカ等）の登録・変更</li>
+                                        <li>・請求書（インボイス）のダウンロード</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-cogs text-[#0078D4] mr-2"></i>組織の基本設定</h4>
+                                    <ul class="text-sm text-slate-600 space-y-2">
+                                        <li>・独自ドメイン（@会社名.jp）の登録</li>
+                                        <li>・全社のリリーススケジュールの決定</li>
+                                        <li>・サービス正常性（障害情報）の確認</li>
+                                        <li>・MicrosoftサポートへのSR（チケット）発行</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+                            <div class="bg-blue-50 border-b border-slate-200 p-4 flex items-center gap-4">
+                                <i class="fas fa-id-card-clip text-3xl text-[#0072C6]"></i>
+                                <div>
+                                    <h3 class="font-bold text-xl text-[#0072C6]">Microsoft Entra 管理センター <span class="text-xs text-slate-500 font-normal ml-2">旧：Azure AD</span></h3>
+                                    <p class="text-slate-600 text-sm">認証・ID・セキュリティ・外部アクセスの「門番」</p>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-shield-halved text-[#0072C6] mr-2"></i>認証とセキュリティ</h4>
+                                        <ul class="text-sm text-slate-600 space-y-2">
+                                            <li>・MFA（多要素認証）の強制設定・リセット</li>
+                                            <li>・認証方法の管理（FIDO2, 認証アプリ等）</li>
+                                            <li>・SSPR（セルフサービスパスワードリセット）</li>
+                                            <li>・セキュリティの既定値群のオン/オフ</li>
+                                            <li>・<span class="text-[10px] bg-slate-200 px-1 rounded mr-1">P1</span>条件付きアクセス（場所や端末による制限）</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-network-wired text-[#0072C6] mr-2"></i>高度なID管理</h4>
+                                        <ul class="text-sm text-slate-600 space-y-2">
+                                            <li>・動的グループの作成（部署名等で自動メンバー化）</li>
+                                            <li>・ゲスト（B2B）の招待設定・一元管理</li>
+                                            <li>・他社SaaS（Zoom, Salesforce等）とのSSO連携</li>
+                                            <li>・デバイス登録（Entra Joined）の管理</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-file-waveform text-[#0072C6] mr-2"></i>監視とログ</h4>
+                                        <ul class="text-sm text-slate-600 space-y-2">
+                                            <li>・サインインログ（誰がどこから成功/失敗したか）</li>
+                                            <li>・監査ログ（誰がどの設定を変更したか）</li>
+                                            <li>・リスクの高いユーザーの検知</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="bg-blue-50 text-blue-800 text-xs p-3 rounded border border-blue-100 flex gap-2 items-start">
+                                    <i class="fas fa-info-circle mt-0.5"></i>
+                                    <p><strong>総合窓口（M365管理）との使い分け境界線：</strong> 単なる「パスワードリセット」は総合窓口で。一方「MFAのアプリが壊れたので再登録させたい」「海外からのアクセスをブロックしたい」「他社クラウドアプリとID連携したい」などの高度な認証制御はすべてEntraで行います。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+                            <div class="bg-blue-50 border-b border-slate-200 p-4 flex items-center gap-4">
+                                <i class="fas fa-envelope text-3xl text-[#0078D4]"></i>
+                                <div>
+                                    <h3 class="font-bold text-xl text-[#0078D4]">Exchange 管理センター</h3>
+                                    <p class="text-slate-600 text-sm">組織のメール基盤・送受信ルール・会議室予約の裏側を司る「郵便局」</p>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-inbox text-[#0078D4] mr-2"></i>受信者の管理</h4>
+                                        <ul class="text-sm text-slate-600 space-y-2">
+                                            <li>・共有メールボックス（info@等）の作成と権限</li>
+                                            <li>・リソース（会議室・社用車等）の作成と自動応答</li>
+                                            <li>・配布リスト（メーリングリスト）の作成</li>
+                                            <li>・連絡先（外部アドレスを社内アドレス帳に表示）</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-route text-[#0078D4] mr-2"></i>メールフローとルール</h4>
+                                        <ul class="text-sm text-slate-600 space-y-2">
+                                            <li>・トランスポートルール（特定件名を自動BCC等）</li>
+                                            <li>・メッセージ追跡（届かないメールの原因調査）</li>
+                                            <li>・承認済みドメインの管理</li>
+                                            <li>・コネクタ設定（複合機からのSMTPリレー等）</li>
+                                            <li>・全社共通のメール署名・免責事項の付与</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-toolbox text-[#0078D4] mr-2"></i>データ移行と設定</h4>
+                                        <ul class="text-sm text-slate-600 space-y-2">
+                                            <li>・過去のPSTファイルのクラウドインポート</li>
+                                            <li>・他社サーバーからのIMAPメールデータ移行</li>
+                                            <li>・個人の自動応答（不在通知）の管理者代理設定</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="bg-blue-50 text-blue-800 text-xs p-3 rounded border border-blue-100 flex gap-2 items-start">
+                                    <i class="fas fa-info-circle mt-0.5"></i>
+                                    <p><strong>総合窓口（M365管理）との使い分け境界線：</strong> ユーザーに「個人のメアド」を付与するのは総合窓口でOK。しかし、「〇〇宛のメールは全社員に届ける」「添付ファイル付きメールを制限する」「届いたはずのメールの行方をログから追う」といったインフラレベルの制御はExchangeで行います。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+                            <div class="bg-indigo-50 border-b border-slate-200 p-4 flex items-center gap-4">
+                                <i class="fas fa-users text-3xl text-[#6264A7]"></i>
+                                <div>
+                                    <h3 class="font-bold text-xl text-[#6264A7]">Teams 管理センター</h3>
+                                    <p class="text-slate-600 text-sm">チャット・Web会議・アプリ連携の「利用ルール（ポリシー）」を決定する場所</p>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-people-group text-[#6264A7] mr-2"></i>チームとチャットの制御</h4>
+                                        <ul class="text-sm text-slate-600 space-y-2">
+                                            <li>・社内の全チームの一覧確認・アーカイブ・復元</li>
+                                            <li>・外部アクセス（社外ドメインとのチャット許可）</li>
+                                            <li>・ゲストアクセス（外部ユーザーのチーム参加許可）</li>
+                                            <li>・メッセージポリシー（送信削除の許可/禁止等）</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-video text-[#6264A7] mr-2"></i>会議と音声</h4>
+                                        <ul class="text-sm text-slate-600 space-y-2">
+                                            <li>・会議ポリシー（録画の許可、ロビー待機の強制等）</li>
+                                            <li>・ライブイベント/タウンホールの大規模配信設定</li>
+                                            <li>・ウェビナー機能の有効化・制限</li>
+                                            <li>・Teams電話（外線通話）のルーティング設定</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-puzzle-piece text-[#6264A7] mr-2"></i>アプリとデバイス</h4>
+                                        <ul class="text-sm text-slate-600 space-y-2">
+                                            <li>・アプリのアクセス許可（ChatGPT等のサードパーティ製アプリの利用を禁止/許可）</li>
+                                            <li>・アプリのセットアップポリシー（左メニューの固定）</li>
+                                            <li>・Teams Rooms（会議室端末）やIP電話機の管理</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="bg-indigo-50 text-indigo-800 text-xs p-3 rounded border border-indigo-100 flex gap-2 items-start">
+                                    <i class="fas fa-info-circle mt-0.5"></i>
+                                    <p><strong>総合窓口（M365管理）との使い分け境界線：</strong> 総合窓口でも「Teamsチーム（M365グループ）」は作れますが、Teams管理センターの主眼は「ポリシー（ルールの適用）」です。「会議の録画を禁止したい」「外部アプリを勝手に使わせない」など、社員の『Teamsの挙動そのもの』を縛る場合はここに来ます。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl shadow-sm hover:shadow-md transition-shadow overflow-hidden">
+                            <div class="bg-teal-50 border-b border-slate-200 p-4 flex items-center gap-4">
+                                <i class="fas fa-folder-tree text-3xl text-[#036C70]"></i>
+                                <div>
+                                    <h3 class="font-bold text-xl text-[#036C70]">SharePoint 管理センター</h3>
+                                    <p class="text-slate-600 text-sm">組織全体のファイル置き場・ポータルサイト・容量上限を司る「書庫」</p>
+                                </div>
+                            </div>
+                            <div class="p-6">
+                                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-4">
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-sitemap text-[#036C70] mr-2"></i>サイト管理と容量制限</h4>
+                                        <ul class="text-sm text-slate-600 space-y-2">
+                                            <li>・アクティブなサイト（Teams裏側のサイト含む）の一覧</li>
+                                            <li>・サイトごとのストレージ使用量の確認と上限設定</li>
+                                            <li>・削除されたサイトの復元（93日以内）</li>
+                                            <li>・ハブサイトの設定（複数サイトの階層化・統合）</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-share-nodes text-[#036C70] mr-2"></i>ポリシーと外部共有（重要）</h4>
+                                        <ul class="text-sm text-slate-600 space-y-2">
+                                            <li>・組織全体の外部共有レベルの定義（誰でも/ゲストのみ/社内のみ）</li>
+                                            <li>・匿名共有リンクの有効期限の強制</li>
+                                            <li>・OneDriveの既定のストレージ制限（1TB等）</li>
+                                            <li>・非管理デバイス（個人のPC等）からのアクセス制御</li>
+                                        </ul>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-slate-800 mb-3 border-b-2 border-slate-100 pb-1 text-sm"><i class="fas fa-tags text-[#036C70] mr-2"></i>データ分類と移行</h4>
+                                        <ul class="text-sm text-slate-600 space-y-2">
+                                            <li>・用語ストア（全社共通のメタデータ/タグ管理）</li>
+                                            <li>・移行マネージャー（オンプレのファイルサーバーからSharePointへのデータ一括移行）</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="bg-teal-50 text-teal-800 text-xs p-3 rounded border border-teal-100 flex gap-2 items-start">
+                                    <i class="fas fa-info-circle mt-0.5"></i>
+                                    <p><strong>総合窓口（M365管理）との使い分け境界線：</strong> 総合窓口では個人のOneDriveのリンク発行などは可能ですが、SharePoint管理センターは「全社的なファイル流出を防ぐガードレール」を敷く場所です。特に「ポリシー > 共有」の設定は、情報漏洩を防ぐために真っ先に見直すべき最重要ポイントです。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section id="security" class="scroll-mt-24">
+                    <div class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full mb-3">Chapter 4</div>
+                    <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">高度な管理：セキュリティと監査（ログ）</h2>
+                    
+                    <div class="flex flex-col gap-6">
+                        <div class="flex flex-col md:flex-row bg-slate-800 rounded-xl overflow-hidden shadow-lg border border-slate-700">
+                            <div class="md:w-1/3 bg-slate-900 p-8 flex flex-col justify-center items-center text-center border-r border-slate-700">
+                                <i class="fas fa-shield-halved text-5xl text-blue-400 mb-4"></i>
+                                <h3 class="font-bold text-xl text-white mb-2">Microsoft Defender</h3>
+                                <p class="text-slate-400 text-sm">脅威対策の司令塔</p>
+                            </div>
+                            <div class="md:w-2/3 p-8">
+                                <p class="text-slate-300 mb-4 text-sm">スパムメール、フィッシング詐欺、マルウェアから組織を守る場所です。Business Standardに含まれる「Exchange Online Protection (EOP)」の範囲でも強力な制御が可能です。</p>
+                                <ul class="text-sm text-slate-400 space-y-1 mb-4 list-disc pl-5">
+                                    <li><strong>脅威ポリシー：</strong> マルウェア対策、スパム対策フィルターの強度調整。</li>
+                                    <li><strong>検疫（隔離）：</strong> 危険と判定されて隔離されたメールの内容確認と、ユーザーへの解放（リリース）。</li>
+                                    <li><strong>セキュアスコア：</strong> 自社のセキュリティ設定状況の点数化と、推奨される改善アクションの提示。</li>
+                                </ul>
+                                <div class="text-xs bg-slate-700 text-slate-300 p-3 rounded">
+                                    <i class="fas fa-lightbulb text-amber-400 mr-1"></i> <strong>Pro Tip:</strong> セキュアスコアを定期的に確認し、最低でもスコア60%以上（理想は80%）を維持することがプロの管理者の目標値です。
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex flex-col md:flex-row bg-white rounded-xl overflow-hidden shadow-md border border-slate-200">
+                            <div class="md:w-1/3 bg-indigo-50 p-8 flex flex-col justify-center items-center text-center border-r border-slate-200">
+                                <i class="fas fa-file-shield text-5xl text-indigo-600 mb-4"></i>
+                                <h3 class="font-bold text-xl text-slate-800 mb-2">Microsoft Purview</h3>
+                                <p class="text-slate-500 text-sm">コンプライアンスとデータ保護</p>
+                            </div>
+                            <div class="md:w-2/3 p-8">
+                                <p class="text-slate-600 mb-4 text-sm">インシデント（事件）が起きた時の「証拠集め」と「データ漏洩防止」の専門部署です。システム内のあらゆる操作ログがここに集約されます。</p>
+                                <ul class="text-sm text-slate-600 space-y-1 mb-4 list-disc pl-5">
+                                    <li><strong>監査ログ検索：</strong> 「誰が、いつ、どのファイルを削除・ダウンロードしたか」「誰がチームを削除したか」等、過去の操作履歴を検索・抽出します。</li>
+                                    <li><strong>データ保持ポリシー：</strong> 退職者のメールデータも含め、会社としてメールを強制的に「X年間保存する」といった法的要件を満たす設定。</li>
+                                    <li><strong>電子情報開示 (eDiscovery)：</strong> 訴訟等に備え、特定のキーワードが含まれるメールやチャットを全社横断で証拠保全・抽出します。</li>
+                                </ul>
+                                <div class="text-xs bg-indigo-50 text-indigo-800 p-3 rounded border border-indigo-100">
+                                    <i class="fas fa-exclamation-circle text-indigo-600 mr-1"></i> <strong>Pro Tip:</strong> 監査ログはデフォルトでは保存期間が短め（標準で180日）です。退職予定者が直前に大量の機密ファイルをダウンロードしていないか等、インシデント調査時に最も頼りになるツールです。
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="roles" class="scroll-mt-24">
+                    <div class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full mb-3">Chapter 5</div>
+                    <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">権限レベル別 日常業務マップと「全体管理者」の鉄則</h2>
+                    
+                    <p class="text-slate-600 mb-8 text-lg">セキュリティ事故を防ぐ最大の防御は「必要最小限の権限」で運用することです（最小特権の原則）。誰が・どの画面で・何を行うのか、3つの階層で整理しました。</p>
+
+                    <div class="flex flex-col gap-5 mb-12 relative">
+                        <div class="hidden md:block absolute left-[12.5%] top-10 bottom-10 w-1 bg-slate-200 z-0"></div>
+
+                        <div class="flex flex-col md:flex-row border-2 border-red-300 rounded-xl overflow-hidden shadow-sm relative z-10 bg-white">
+                            <div class="md:w-1/4 bg-red-50 p-6 flex flex-col justify-center items-center text-center border-r border-red-100">
+                                <i class="fas fa-crown text-4xl text-red-600 mb-2"></i>
+                                <h3 class="font-bold text-red-900 text-lg leading-tight">グローバル管理者<br><span class="text-xs font-normal text-red-700">(全体管理者)</span></h3>
+                                <p class="text-[10px] text-white mt-3 font-bold px-3 py-1 bg-red-600 rounded-full shadow-sm tracking-wide">テナントの全権掌握</p>
+                            </div>
+                            <div class="md:w-3/4 p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-gradient-to-r from-white to-red-50/30">
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800 mb-2 border-b-2 border-red-100 pb-1 flex items-center"><i class="fas fa-building-shield mr-2 text-red-500"></i>主な業務（非日常・インフラ）</h4>
+                                    <ul class="text-sm text-slate-600 space-y-1.5 list-none pl-1 mt-3">
+                                        <li class="flex items-start"><i class="fas fa-check text-red-400 mt-1 mr-2 text-xs"></i>ライセンスの追加購入・支払い方法の変更</li>
+                                        <li class="flex items-start"><i class="fas fa-check text-red-400 mt-1 mr-2 text-xs"></i>独自ドメインの追加・DNSレコード管理</li>
+                                        <li class="flex items-start"><i class="fas fa-check text-red-400 mt-1 mr-2 text-xs"></i>他社SaaS（Zoom等）とのSSO連携設定</li>
+                                        <li class="flex items-start"><i class="fas fa-check text-red-400 mt-1 mr-2 text-xs"></i>全社セキュリティポリシーの変更</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800 mb-2 border-b-2 border-red-100 pb-1 flex items-center"><i class="fas fa-laptop-code mr-2 text-red-500"></i>アクセスする画面・頻度</h4>
+                                    <ul class="text-sm text-slate-600 space-y-2 list-none pl-1 mt-3">
+                                        <li class="flex items-start"><i class="fas fa-desktop text-slate-400 mt-1 mr-2 text-xs"></i><span class="font-bold text-slate-800">すべての管理センター</span></li>
+                                        <li class="bg-red-50 text-red-800 p-2 rounded text-xs border border-red-100 mt-2 leading-relaxed">
+                                            <strong>原則として普段は使わない。</strong><br>インフラ設定の変更時や、緊急事態（監査ログの強制抽出など）のみログインするアカウントです。
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row border-2 border-blue-300 rounded-xl overflow-hidden shadow-sm relative z-10 bg-white">
+                            <div class="md:w-1/4 bg-blue-50 p-6 flex flex-col justify-center items-center text-center border-r border-blue-100">
+                                <i class="fas fa-user-tie text-4xl text-blue-600 mb-2"></i>
+                                <h3 class="font-bold text-blue-900 text-lg leading-tight">各専門管理者<br><span class="text-xs font-normal text-blue-700">(ユーザー管理者 等)</span></h3>
+                                <p class="text-[10px] text-white mt-3 font-bold px-3 py-1 bg-blue-600 rounded-full shadow-sm tracking-wide">日常のIT運用</p>
+                            </div>
+                            <div class="md:w-3/4 p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-gradient-to-r from-white to-blue-50/30">
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800 mb-2 border-b-2 border-blue-100 pb-1 flex items-center"><i class="fas fa-headset mr-2 text-blue-500"></i>主な業務（ヘルプデスク等）</h4>
+                                    <ul class="text-sm text-slate-600 space-y-1.5 list-none pl-1 mt-3">
+                                        <li class="flex items-start"><i class="fas fa-check text-blue-400 mt-1 mr-2 text-xs"></i>新入社員のアカウント作成・ライセンス付与</li>
+                                        <li class="flex items-start"><i class="fas fa-check text-blue-400 mt-1 mr-2 text-xs"></i>パスワードリセット・MFA再登録の要求</li>
+                                        <li class="flex items-start"><i class="fas fa-check text-blue-400 mt-1 mr-2 text-xs"></i>共有メールボックスや配布リストの作成</li>
+                                        <li class="flex items-start"><i class="fas fa-check text-blue-400 mt-1 mr-2 text-xs"></i>退職者のアクセスブロック・データ退避</li>
+                                        <li class="flex items-start"><i class="fas fa-check text-blue-400 mt-1 mr-2 text-xs"></i>検疫されたスパムメールの確認・解放</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800 mb-2 border-b-2 border-blue-100 pb-1 flex items-center"><i class="fas fa-laptop-code mr-2 text-blue-500"></i>アクセスする画面・頻度</h4>
+                                    <ul class="text-sm text-slate-600 space-y-1.5 list-none pl-1 mt-3">
+                                        <li class="flex items-start"><i class="fas fa-desktop text-slate-400 mt-1 mr-2 text-xs"></i><span class="font-bold text-blue-600">Microsoft 365 管理センター (主戦場)</span></li>
+                                        <li class="flex items-start"><i class="fas fa-desktop text-slate-400 mt-1 mr-2 text-xs"></i>Exchange 管理センター (メール設定)</li>
+                                        <li class="flex items-start"><i class="fas fa-desktop text-slate-400 mt-1 mr-2 text-xs"></i>Entra 管理センター (MFAリセット)</li>
+                                        <li class="text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">情シス担当者の日常アカウントには「ユーザー管理者」「Exchange管理者」等の<strong>必要な役割（ロール）だけを付与</strong>して運用します。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-col md:flex-row border-2 border-slate-300 rounded-xl overflow-hidden shadow-sm relative z-10 bg-white">
+                            <div class="md:w-1/4 bg-slate-100 p-6 flex flex-col justify-center items-center text-center border-r border-slate-200">
+                                <i class="fas fa-users text-4xl text-slate-500 mb-2"></i>
+                                <h3 class="font-bold text-slate-800 text-lg leading-tight">一般ユーザー<br><span class="text-xs font-normal text-slate-600">(全従業員)</span></h3>
+                                <p class="text-[10px] text-white mt-3 font-bold px-3 py-1 bg-slate-500 rounded-full shadow-sm tracking-wide">システムの利用</p>
+                            </div>
+                            <div class="md:w-3/4 p-6 grid grid-cols-1 md:grid-cols-2 gap-6 bg-gradient-to-r from-white to-slate-50/50">
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800 mb-2 border-b-2 border-slate-200 pb-1 flex items-center"><i class="fas fa-briefcase mr-2 text-slate-500"></i>主な業務（セルフサービス）</h4>
+                                    <ul class="text-sm text-slate-600 space-y-1.5 list-none pl-1 mt-3">
+                                        <li class="flex items-start"><i class="fas fa-check text-slate-400 mt-1 mr-2 text-xs"></i>メール送受信、Teamsでのチャット・会議</li>
+                                        <li class="flex items-start"><i class="fas fa-check text-slate-400 mt-1 mr-2 text-xs"></i>ファイル共有（OneDrive/SharePoint）</li>
+                                        <li class="flex items-start"><i class="fas fa-check text-slate-400 mt-1 mr-2 text-xs"></i>自身のMFA設定（スマホ機種変更時の事前追加）</li>
+                                        <li class="flex items-start"><i class="fas fa-check text-slate-400 mt-1 mr-2 text-xs"></i>ゲストのチーム招待（※設定で許可時のみ）</li>
+                                    </ul>
+                                </div>
+                                <div>
+                                    <h4 class="text-sm font-bold text-slate-800 mb-2 border-b-2 border-slate-200 pb-1 flex items-center"><i class="fas fa-laptop-code mr-2 text-slate-500"></i>アクセスする画面・頻度</h4>
+                                    <ul class="text-sm text-slate-600 space-y-1.5 list-none pl-1 mt-3">
+                                        <li class="flex items-start"><i class="fas fa-desktop text-slate-400 mt-1 mr-2 text-xs"></i><span class="font-bold text-slate-800">Office.com (ポータル)</span></li>
+                                        <li class="flex items-start"><i class="fas fa-desktop text-slate-400 mt-1 mr-2 text-xs"></i>各種アプリ (Outlook, Teams, Excel等)</li>
+                                        <li class="flex items-start"><i class="fas fa-desktop text-slate-400 mt-1 mr-2 text-xs"></i>自身のセキュリティ情報 (mysignins.microsoft.com)</li>
+                                        <li class="text-xs text-slate-500 mt-2 pt-2 border-t border-slate-100">管理センターへのアクセス権限はありません。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="pro-tip p-6 rounded-xl mb-6 shadow-sm border border-slate-200">
+                        <h3 class="text-amber-700 font-bold text-lg flex items-center gap-2 mb-3">
+                            <i class="fas fa-triangle-exclamation"></i> 鉄則：「全体管理者（グローバル管理者）」をむやみに増やさない
+                        </h3>
+                        <p class="text-slate-700 text-sm leading-relaxed mb-4">
+                            全体管理者（Global Administrator）は、組織内のすべてのデータへのアクセス、ライセンス購入、設定変更が可能な「神の権限」です。このアカウントが乗っ取られるとランサムウェア被害やデータ流出など致命的なダメージを受けます。
+                        </p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="bg-white p-4 rounded border border-slate-200">
+                                <h4 class="font-bold text-sm text-slate-800 mb-2"><i class="fas fa-users-slash text-red-500 mr-1"></i> やってはいけない事</h4>
+                                <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+                                    <li>社長や役員だからという理由で付与する</li>
+                                    <li>日常業務の利便性のために付与する</li>
+                                    <li>MFA（多要素認証）を無効化する</li>
+                                </ul>
+                            </div>
+                            <div class="bg-white p-4 rounded border border-slate-200">
+                                <h4 class="font-bold text-sm text-slate-800 mb-2"><i class="fas fa-shield-check text-green-500 mr-1"></i> プロのベストプラクティス</h4>
+                                <ul class="text-xs text-slate-600 space-y-1 list-disc pl-4">
+                                    <li>全体管理者は<strong>2〜4名</strong>に厳選する</li>
+                                    <li>日常業務は「ユーザー管理者」等の別ロールで行う（最小特権）</li>
+                                    <li>必ず<strong>緊急アクセス用アカウント</strong>を用意する</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-800 text-white rounded-lg p-5 shadow-inner mb-6">
+                        <h4 class="font-bold text-amber-400 mb-2 flex items-center gap-2"><i class="fas fa-key"></i> プロフェッショナル設定：緊急アクセス用アカウント（Break-Glass Account）</h4>
+                        <p class="text-sm text-slate-300 mb-2">MFAのシステム障害や、管理者全員がロックアウトされた場合に備え、以下の条件を満たす特殊な「全体管理者」を最低1つ作成し、パスワードを金庫等に物理的に保管します。</p>
+                        <ul class="text-sm text-slate-300 list-disc pl-5 space-y-1">
+                            <li><code>*.onmicrosoft.com</code> ドメインを使用する（自社ドメイン障害回避）</li>
+                            <li>個人のスマホに依存するMFA（Authenticator等）を求めない（例外設定）代わりに25文字以上の超複雑なパスワードを設定する。</li>
+                            <li>このアカウントがサインインした瞬間に、他の管理者にアラートメールが飛ぶよう設定する。</li>
+                        </ul>
+                    </div>
+                </section>
+
+                <section id="workflow" class="scroll-mt-24">
+                    <div class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full mb-3">Chapter 6</div>
+                    <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">業務実践フロー（ライフサイクル管理）</h2>
+                    <p class="text-slate-600 mb-6 text-lg">複数の管理センターが絡む重要な業務フローです。タブを切り替えて確認してください。</p>
+
+                    <div class="flex overflow-x-auto gap-2 mb-8 border-b border-slate-200 pb-1 scrollbar-hide">
+                        <button class="flow-tab-btn whitespace-nowrap px-4 py-3 text-sm font-bold border-b-2 border-blue-600 text-blue-600 transition-colors" data-target="flow-init">
+                            <i class="fas fa-rocket mr-2"></i>初期・全社展開
+                        </button>
+                        <button class="flow-tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition-colors" data-target="flow-join">
+                            <i class="fas fa-user-plus mr-2"></i>入社時
+                        </button>
+                        <button class="flow-tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition-colors" data-target="flow-transfer">
+                            <i class="fas fa-exchange-alt mr-2"></i>人事異動
+                        </button>
+                        <button class="flow-tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition-colors" data-target="flow-leave">
+                            <i class="fas fa-user-minus mr-2"></i>退職時の処理
+                        </button>
+                        <button class="flow-tab-btn whitespace-nowrap px-4 py-3 text-sm font-medium border-b-2 border-transparent text-slate-500 hover:text-slate-700 transition-colors" data-target="flow-guest">
+                            <i class="fas fa-handshake mr-2"></i>ゲスト招待準備
+                        </button>
+                    </div>
+
+                    <div id="flow-init" class="flow-content active">
+                        <div class="bg-blue-50 border border-blue-100 rounded-lg p-4 mb-6">
+                            <p class="text-sm text-blue-800 font-bold mb-1">💡 テナント立ち上げ時の鉄則</p>
+                            <p class="text-sm text-blue-700">M365を導入してユーザーを入れる「前」に、必ず設定しておくべきセキュリティとルールの土台です。</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm">
+                                <div class="bg-slate-800 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">1</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">独自ドメインの設定</h4>
+                                    <p class="text-xs text-blue-600 font-bold mb-2">場所: M365管理センター > 設定 > ドメイン</p>
+                                    <p class="text-sm text-slate-600">デフォルトの <code>@xxx.onmicrosoft.com</code> ではなく、自社のドメイン（例: <code>@contoso.co.jp</code>）を登録し、DNSレコードを追加して所有権を証明します。</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm border-l-4 border-l-red-500">
+                                <div class="bg-red-500 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">2</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">【超重要】セキュリティの既定値群の有効化</h4>
+                                    <p class="text-xs text-[#0072C6] font-bold mb-2">場所: Entra管理センター > 概要 > プロパティ</p>
+                                    <p class="text-sm text-slate-600">Business Standard環境で組織全体にMFA（多要素認証）を強制する無料かつ最強の手段です。これをオンにしないとアカウント乗っ取りのリスクが跳ね上がります。（※Entra ID P1ライセンスがある場合は「条件付きアクセス」で詳細制御します）</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm">
+                                <div class="bg-slate-800 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">3</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">SharePoint外部共有の初期設定見直し</h4>
+                                    <p class="text-xs text-[#036C70] font-bold mb-2">場所: SharePoint管理センター > ポリシー > 共有</p>
+                                    <p class="text-sm text-slate-600">デフォルトでは「すべてのユーザー（リンクを知っていれば誰でもアクセス可能）」が許可されている場合があります。情報漏洩を防ぐため、初期設定を「新規および既存のゲスト」または「組織内のユーザーのみ」に引き下げます。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="flow-join" class="flow-content">
+                        <div class="bg-blue-50 border border-blue-100 rounded-lg p-4 mb-6">
+                            <p class="text-sm text-blue-800 font-bold mb-1">💡 ゴール</p>
+                            <p class="text-sm text-blue-700">新入社員がメールやTeamsを使える状態にし、確実にMFAを設定させる。</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm">
+                                <div class="bg-blue-600 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">1</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">アカウント作成 ＆ ライセンス付与</h4>
+                                    <p class="text-xs text-blue-600 font-bold mb-2">場所: M365管理センター > ユーザー</p>
+                                    <p class="text-sm text-slate-600">ユーザーを作成し、Business Standardライセンスを割り当てます。この時、<strong>「部署」「役職」「上司」などのプロパティを正確に入力</strong>しておくと、後々Teamsの動的グループや承認フロー作成時に役立ちます。</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm">
+                                <div class="bg-blue-600 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">2</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">必要なグループへの追加</h4>
+                                    <p class="text-xs text-indigo-600 font-bold mb-2">場所: M365管理センター または Teams</p>
+                                    <p class="text-sm text-slate-600">配属される部署のTeamsチームや、全社宛てのメーリングリストにメンバーとして追加します。</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm">
+                                <div class="bg-blue-600 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">3</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">初日：MFAの登録サポート</h4>
+                                    <p class="text-xs text-slate-500 font-bold mb-2">場所: 従業員本人のPC/スマホ</p>
+                                    <p class="text-sm text-slate-600">本人が初回ログインする際にMicrosoft Authenticatorアプリ等の設定を求められます。マニュアルを渡し、確実に完了させます。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="flow-transfer" class="flow-content">
+                        <div class="bg-amber-50 border border-amber-200 rounded-lg p-4 mb-6">
+                            <p class="text-sm text-amber-800 font-bold mb-1">💡 権限の肥大化（Permission Creep）を防ぐ</p>
+                            <p class="text-sm text-amber-700">異動時に一番多いミスは「新しい部署のアクセス権を付与しただけで、<strong>古い部署の権限を剥奪し忘れる</strong>」ことです。これを放置すると、全社機密にアクセスできるモンスターアカウントが誕生します。</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm">
+                                <div class="bg-amber-600 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">1</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">ユーザープロパティの更新</h4>
+                                    <p class="text-xs text-blue-600 font-bold mb-2">場所: M365管理センター > ユーザー</p>
+                                    <p class="text-sm text-slate-600">該当ユーザーの「部署」「役職」「上司」情報を最新のものに更新します。</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm">
+                                <div class="bg-amber-600 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">2</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">旧グループからの削除 ＆ 新グループへの追加</h4>
+                                    <p class="text-xs text-[#0072C6] font-bold mb-2">場所: Entra管理センター > ユーザー > グループ</p>
+                                    <p class="text-sm text-slate-600">Entra側からそのユーザーが所属しているグループ一覧を確認し、旧部署のTeamsチームやメーリングリストから削除します。その後、新部署のグループへ追加します。</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm">
+                                <div class="bg-amber-600 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">3</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">セッションの取り消し（機密度の高い異動の場合）</h4>
+                                    <p class="text-xs text-[#0072C6] font-bold mb-2">場所: Entra管理センター > ユーザー</p>
+                                    <p class="text-sm text-slate-600">役員から一般職へ、または重要プロジェクトからの離脱など、即座にアクセス権を断ち切る必要がある場合は「セッションの取り消し」を実行し、既存のログイン状態を強制切断します。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="flow-leave" class="flow-content">
+                        <div class="bg-red-50 border border-red-100 rounded-lg p-4 mb-6">
+                            <p class="text-sm text-red-800 font-bold mb-1">💡 ゴールとベストプラクティス</p>
+                            <p class="text-sm text-red-700">即座にアクセスを遮断しつつ、<strong>過去のメールやOneDriveのデータを消さずに残し</strong>、かつ有料ライセンスは回収してコストを抑えます。</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm border-l-4 border-l-slate-700">
+                                <div class="bg-slate-700 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">1</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">サインインのブロック（即時遮断）</h4>
+                                    <p class="text-xs text-blue-600 font-bold mb-2">場所: M365管理センター > ユーザー</p>
+                                    <p class="text-sm text-slate-600">退職日当日に「サインインのブロック」を実行します。これで社内システムへアクセスできなくなります。（※まだアカウント自体は削除しません）</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm">
+                                <div class="bg-slate-700 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">2</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">OneDriveファイルへのアクセス権付与</h4>
+                                    <p class="text-xs text-blue-600 font-bold mb-2">場所: M365管理センター > ユーザー > OneDriveタブ</p>
+                                    <p class="text-sm text-slate-600">「ファイルへのアクセス権を取得する」をクリックし、上司（マネージャー）にリンクを発行します。上司は30日以内に必要なデータを自分のPCや共有フォルダに移行します。</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm border-l-4 border-l-[#0078D4]">
+                                <div class="bg-slate-700 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">3</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">【プロ技】共有メールボックスへの変換</h4>
+                                    <p class="text-xs text-blue-600 font-bold mb-2">場所: M365管理センター > ユーザー > メールタブ</p>
+                                    <p class="text-sm text-slate-600">「共有メールボックスに変換する」を実行します。共有メールボックスは<strong>ライセンス不要でメールデータを永続的に保存</strong>できます。変換後、後任者に読み取り権限を付与します。</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm">
+                                <div class="bg-slate-700 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">4</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">ライセンスの回収とアカウント非表示</h4>
+                                    <p class="text-xs text-blue-600 font-bold mb-2">場所: M365管理センター > ユーザー</p>
+                                    <p class="text-sm text-slate-600">手順3が終わった後、ライセンスのチェックを外して回収します。さらに、グローバルアドレス帳（社員検索）から退職者の名前が消えるように「グローバルアドレス一覧に表示しない」にチェックを入れます。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="flow-guest" class="flow-content">
+                        <div class="bg-teal-50 border border-teal-200 rounded-lg p-4 mb-6">
+                            <p class="text-sm text-teal-800 font-bold mb-1">💡 なぜ外部の人を招待できないのか？</p>
+                            <p class="text-sm text-teal-800">情報漏洩を防ぐため、社外の人をTeamsやSharePointに招待するには、**認証基盤（Entra）から各アプリ（Teams等）まで、4つの階層すべてで許可設定**がオンになっている必要があります。（※初期設定でつまづきやすいポイントです）</p>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm border-l-4 border-l-[#0072C6]">
+                                <div class="bg-teal-600 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">1</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">第一関門：Entra ID の外部コラボレーション設定</h4>
+                                    <p class="text-xs text-[#0072C6] font-bold mb-2">場所: Entra管理センター > 外部 ID > 外部コラボレーション設定</p>
+                                    <p class="text-sm text-slate-600">大元の認証基盤の関所です。「誰が社外の人をテナントに招待できるか（管理者のみか、一般社員も可能か）」を定義します。</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm border-l-4 border-l-[#0078D4]">
+                                <div class="bg-teal-600 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">2</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">第二関門：M365 グループのゲストアクセス許可</h4>
+                                    <p class="text-xs text-blue-600 font-bold mb-2">場所: M365管理センター > 設定 > 組織設定 > Microsoft 365 グループ</p>
+                                    <p class="text-sm text-slate-600">「グループの所有者が組織外のユーザーをグループに追加できるようにする」にチェックを入れます。（※Teamsのチームの実体は「M365グループ」であるため必須です）</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm border-l-4 border-l-[#036C70]">
+                                <div class="bg-teal-600 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">3</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">第三関門：SharePoint の組織レベルの共有設定</h4>
+                                    <p class="text-xs text-[#036C70] font-bold mb-2">場所: SharePoint管理センター > ポリシー > 共有</p>
+                                    <p class="text-sm text-slate-600">ファイル共有の関所です。外部共有のレベルを「新規および既存のゲスト」等に設定します。ここで許可した範囲内でしか、個別のTeams（裏側のSharePoint）でゲストを呼ぶことはできません。</p>
+                                </div>
+                            </div>
+                            <div class="flex gap-4 p-4 border border-slate-200 rounded-lg bg-white shadow-sm border-l-4 border-l-[#6264A7]">
+                                <div class="bg-teal-600 text-white font-bold h-8 w-8 rounded-full flex items-center justify-center shrink-0">4</div>
+                                <div>
+                                    <h4 class="font-bold text-slate-800 mb-1">第四関門：Teams のゲストアクセス許可</h4>
+                                    <p class="text-xs text-[#6264A7] font-bold mb-2">場所: Teams管理センター > ユーザー > ゲストアクセス</p>
+                                    <p class="text-sm text-slate-600">「Teams へのゲスト アクセスを許可する」をオンにします。また、ゲストに対してチャットメッセージの削除や通話を許可するかの細かい制御もここで行います。</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="audits" class="scroll-mt-24">
+                    <div class="inline-block bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full mb-3">Chapter 7 (PRO)</div>
+                    <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">運用サイクルの確立（定期監査と最適化）</h2>
+                    <p class="text-slate-600 mb-6 text-lg">プロのIT管理者は「設定して終わり」ではなく、毎月・四半期ごとに健康診断を行います。</p>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i class="fas fa-chart-line text-blue-500"></i> セキュアスコアの確認（月1回）</h3>
+                            <p class="text-xs text-slate-400 mb-3">場所: Microsoft Defender</p>
+                            <p class="text-sm text-slate-600">自社のセキュリティ設定が100点満点中何点か、Microsoftが採点してくれます。「MFAを全ユーザーに有効化する」等の推奨アクションを実行し、スコアを60%以上（理想は80%）に保ちましょう。</p>
+                        </div>
+                        
+                        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i class="fas fa-money-bill-wave text-green-500"></i> 非アクティブユーザーの棚卸（月1回）</h3>
+                            <p class="text-xs text-slate-400 mb-3">場所: M365管理センター > レポート > 使用状況</p>
+                            <p class="text-sm text-slate-600">過去30日以上サインインしていないアカウントを抽出し、不要なライセンスを回収します。1ライセンス月額数千円の無駄を省き、退職処理漏れなどのセキュリティリスクも低減します。</p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i class="fas fa-globe text-[#0072C6]"></i> 不審なサインインの確認（週1回）</h3>
+                            <p class="text-xs text-slate-400 mb-3">場所: Entra管理センター > サインインログ</p>
+                            <p class="text-sm text-slate-600">海外からのサインインや、失敗が連続しているアクセス（ブルートフォース攻撃の兆候）がないか確認します。見つけた場合はパスワードリセットやアクセスブロックを実施します。</p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
+                            <h3 class="font-bold text-slate-800 mb-2 flex items-center gap-2"><i class="fas fa-broom text-[#036C70]"></i> 外部ゲストのクリーンアップ（半年に1回）</h3>
+                            <p class="text-xs text-slate-400 mb-3">場所: Entra管理センター > ユーザー > ゲストユーザー</p>
+                            <p class="text-sm text-slate-600">プロジェクトが終了した取引先のアカウントがいつまでもTeamsに残っていませんか？古いゲストアカウントは情報漏洩の温床になるため、定期的に削除（アクセス権剥奪）します。</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="faq" class="scroll-mt-24">
+                    <div class="inline-block bg-blue-100 text-blue-800 text-xs font-bold px-3 py-1 rounded-full mb-3">Chapter 8</div>
+                    <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">実業務 逆引き辞典</h2>
+                    <p class="text-slate-600 mb-6 text-lg">「〇〇したい時、どこを触ればいい？」をまとめました。</p>
+
+                    <div class="flex flex-wrap gap-2 mb-6">
+                        <button class="filter-btn active bg-slate-800 text-white px-4 py-2 rounded-full text-sm font-medium transition-colors" data-filter="all">すべて</button>
+                        <button class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-full text-sm font-medium transition-colors border border-slate-200" data-filter="account">アカウント・MFA</button>
+                        <button class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-full text-sm font-medium transition-colors border border-slate-200" data-filter="mail">メール・Exchange</button>
+                        <button class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-full text-sm font-medium transition-colors border border-slate-200" data-filter="teams">Teams・ファイル</button>
+                        <button class="filter-btn bg-slate-100 text-slate-700 hover:bg-slate-200 px-4 py-2 rounded-full text-sm font-medium transition-colors border border-slate-200" data-filter="billing">ライセンス・設定</button>
+                        <button class="filter-btn bg-amber-100 text-amber-800 hover:bg-amber-200 px-4 py-2 rounded-full text-sm font-bold transition-colors border border-amber-300" data-filter="pro">Pro Tips</button>
+                    </div>
+
+                    <div class="space-y-3" id="faq-container">
+                        
+                        <div class="faq-item account bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
+                            <button class="accordion-header w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-slate-50 transition-colors">
+                                <span class="font-bold text-slate-700 flex items-center"><i class="fas fa-mobile-screen text-blue-500 mr-3 w-5 text-center"></i>社員がスマホを機種変更/紛失し、MFA（多要素認証）が突破できない</span>
+                                <i class="fas fa-plus text-slate-400 transition-transform duration-300 transform"></i>
+                            </button>
+                            <div class="accordion-content bg-slate-50 border-t border-slate-100">
+                                <div class="px-6 py-5 text-slate-600 text-sm">
+                                    <div class="mb-3 flex items-center gap-2"><span class="bg-[#0072C6] text-white text-xs font-bold px-2 py-1 rounded">Entra管理センター</span></div>
+                                    <p>Authenticatorアプリの設定は古いスマホに残っているため、管理者がリセット（再登録の要求）をする必要があります。</p>
+                                    <ol class="list-decimal pl-5 mt-2 space-y-1">
+                                        <li>Entra管理センター > <strong>[ユーザー] > [すべてのユーザー]</strong> から該当者を選択。</li>
+                                        <li>左メニューの <strong>[認証方法]</strong> をクリック。</li>
+                                        <li>上部の <strong>「多要素認証の再登録を要求する」</strong> をクリックし、さらに念のため「MFAセッションの取り消し」も行います。</li>
+                                        <li>ユーザーが次回ログインする際、新しいスマホでアプリを登録する画面が表示されます。</li>
+                                    </ol>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item mail bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
+                            <button class="accordion-header w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-slate-50 transition-colors">
+                                <span class="font-bold text-slate-700 flex items-center"><i class="fas fa-door-open text-blue-500 mr-3 w-5 text-center"></i>会議室や社用車の予約をOutlookで管理したい（リソース追加）</span>
+                                <i class="fas fa-plus text-slate-400 transition-transform duration-300 transform"></i>
+                            </button>
+                            <div class="accordion-content bg-slate-50 border-t border-slate-100">
+                                <div class="px-6 py-5 text-slate-600 text-sm">
+                                    <div class="mb-3 flex items-center gap-2"><span class="bg-[#0078D4] text-white text-xs font-bold px-2 py-1 rounded">Exchange管理センター</span></div>
+                                    <p>Exchange管理センターの <strong>[受信者] > [リソース]</strong> から追加します。</p>
+                                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                                        <li>「会議室（Room）」または「備品（Equipment）」として作成します。</li>
+                                        <li>作成すると、社員がOutlookで会議を設定する際、「場所」の欄でその会議室を選択できるようになります。</li>
+                                        <li>自動応答設定をオンにすれば、空いていれば自動で予約完了、重複していれば自動で拒否のメールが返ります。</li>
+                                        <li><strong>※ライセンス不要で無制限に作成可能です。</strong></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item teams bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
+                            <button class="accordion-header w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-slate-50 transition-colors">
+                                <span class="font-bold text-slate-700 flex items-center"><i class="fas fa-trash-can-arrow-up text-blue-500 mr-3 w-5 text-center"></i>誤ってTeamsのチーム（またはSharePoint）を削除してしまった</span>
+                                <i class="fas fa-plus text-slate-400 transition-transform duration-300 transform"></i>
+                            </button>
+                            <div class="accordion-content bg-slate-50 border-t border-slate-100">
+                                <div class="px-6 py-5 text-slate-600 text-sm">
+                                    <div class="mb-3 flex items-center gap-2"><span class="bg-[#0072C6] text-white text-xs font-bold px-2 py-1 rounded">Entra</span> または <span class="bg-[#036C70] text-white text-xs font-bold px-2 py-1 rounded">SharePoint</span></div>
+                                    <p>削除から <strong>93日以内（※単一サイトの場合）または30日以内（※M365グループ/Teamsの場合）</strong> であれば復元可能です。</p>
+                                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                                        <li><strong>Teamsのチームの場合:</strong> Teamsの裏側はM365グループなので、Entra管理センター > [グループ] > [削除済みのグループ] から復元します。（復元後、Teamsに反映されるまで数時間かかる場合があります）</li>
+                                        <li><strong>SharePoint単一サイトの場合:</strong> SharePoint管理センター > [サイト] > [削除済みのサイト] から選択して復元。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item billing bg-white border border-slate-200 rounded-lg shadow-sm overflow-hidden">
+                            <button class="accordion-header w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-slate-50 transition-colors">
+                                <span class="font-bold text-slate-700 flex items-center"><i class="fas fa-cart-plus text-blue-500 mr-3 w-5 text-center"></i>新入社員が入るが、割り当てるライセンスの「空き枠」がない</span>
+                                <i class="fas fa-plus text-slate-400 transition-transform duration-300 transform"></i>
+                            </button>
+                            <div class="accordion-content bg-slate-50 border-t border-slate-100">
+                                <div class="px-6 py-5 text-slate-600 text-sm">
+                                    <div class="mb-3 flex items-center gap-2"><span class="bg-[#0078D4] text-white text-xs font-bold px-2 py-1 rounded">M365管理センター</span></div>
+                                    <p>ライセンスの枠（シート数）を追加購入する必要があります。</p>
+                                    <p class="mt-2">M365管理センターの <strong>[課金情報] > [お使いの製品]</strong> を開きます。対象の製品（例: M365 Business Standard）をクリックし、「ライセンスの購入」または「数量の編集」から、必要な人数分増やして保存（決済）します。数分後にユーザー作成画面で割り当て可能になります。<br>
+                                    ※代理店（CSP）経由で契約している場合は、管理センターからではなく代理店に発注依頼をかける必要があります。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item account pro bg-amber-50 border border-amber-200 rounded-lg shadow-sm overflow-hidden">
+                            <button class="accordion-header w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-amber-100 transition-colors">
+                                <span class="font-bold text-amber-900 flex items-center"><i class="fas fa-unlock-keyhole text-amber-600 mr-3 w-5 text-center"></i>【Pro】パスワードリセットの問い合わせをゼロにしたい (SSPR)</span>
+                                <i class="fas fa-plus text-amber-600 transition-transform duration-300 transform"></i>
+                            </button>
+                            <div class="accordion-content bg-white border-t border-amber-100">
+                                <div class="px-6 py-5 text-slate-600 text-sm">
+                                    <div class="mb-3 flex items-center gap-2"><span class="bg-[#0072C6] text-white text-xs font-bold px-2 py-1 rounded">Entra管理センター</span></div>
+                                    <p><strong>セルフサービス パスワード リセット (SSPR)</strong> を有効化することで、ユーザー自身がSMSや別メールアドレスを使って自力でパスワードを再発行できるようになります。</p>
+                                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                                        <li>Entra管理センター > [パスワード リセット] > [プロパティ] で「すべて（または特定のグループ）」に対してSSPRを有効にします。</li>
+                                        <li>情シスへの問い合わせの大部分を占める「パスワード忘れ」を自動化できるため、運用負荷が激減します。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item teams pro bg-amber-50 border border-amber-200 rounded-lg shadow-sm overflow-hidden">
+                            <button class="accordion-header w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-amber-100 transition-colors">
+                                <span class="font-bold text-amber-900 flex items-center"><i class="fas fa-tags text-amber-600 mr-3 w-5 text-center"></i>【Pro】Teamsのチーム名がカオスになるのを防ぎたい（命名規則）</span>
+                                <i class="fas fa-plus text-amber-600 transition-transform duration-300 transform"></i>
+                            </button>
+                            <div class="accordion-content bg-white border-t border-amber-100">
+                                <div class="px-6 py-5 text-slate-600 text-sm">
+                                    <div class="mb-3 flex items-center gap-2"><span class="bg-[#0072C6] text-white text-xs font-bold px-2 py-1 rounded">Entra管理センター</span></div>
+                                    <p>社員が自由にTeamsのチームを作ると、「テストチーム」「新プロジェクト」のような名前が乱立し、管理不能になります。</p>
+                                    <p class="mt-2">Entra管理センター > [グループ] > [グループの命名ポリシー] を設定することで、<strong>「[部署名]_ユーザーが入力した名前」</strong>のように自動でプレフィックス（接頭辞）を付けたり、特定の禁止ワードを含めないように強制できます。<br>
+                                    <span class="text-xs text-red-500 font-bold">※この機能にはEntra ID P1ライセンスが必要です。Business Standard環境の場合は、運用ルール（作成を特定メンバーのみに制限する等）でカバーします。</span></p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item mail pro bg-amber-50 border border-amber-200 rounded-lg shadow-sm overflow-hidden">
+                            <button class="accordion-header w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-amber-100 transition-colors">
+                                <span class="font-bold text-amber-900 flex items-center"><i class="fas fa-shield-virus text-amber-600 mr-3 w-5 text-center"></i>【Pro】退職者のメールに届く請求書を、後任者が確実に受け取りたい</span>
+                                <i class="fas fa-plus text-amber-600 transition-transform duration-300 transform"></i>
+                            </button>
+                            <div class="accordion-content bg-white border-t border-amber-100">
+                                <div class="px-6 py-5 text-slate-600 text-sm">
+                                    <div class="mb-3 flex items-center gap-2"><span class="bg-[#0078D4] text-white text-xs font-bold px-2 py-1 rounded">Exchange管理センター</span></div>
+                                    <p>退職処理（共有メールボックス化）に加えて、<strong>後任者への転送設定</strong>を追加します。</p>
+                                    <ul class="list-disc pl-5 mt-2 space-y-1">
+                                        <li>Exchange管理センター > [受信者] > [メールボックス] から退職者の共有メールボックスを選択。</li>
+                                        <li>[メールボックスの機能] > [メールフロー] > <strong>[メールの転送]</strong> を設定し、後任者のアドレスを指定します。</li>
+                                        <li>「メッセージを転送元のアドレスと転送先のアドレスの両方に残す」にチェックを入れれば、後任者にも届き、アーカイブとしても残ります。</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item billing pro bg-amber-50 border border-amber-200 rounded-lg shadow-sm overflow-hidden">
+                            <button class="accordion-header w-full px-6 py-4 text-left flex justify-between items-center focus:outline-none hover:bg-amber-100 transition-colors">
+                                <span class="font-bold text-amber-900 flex items-center"><i class="fas fa-terminal text-amber-600 mr-3 w-5 text-center"></i>【Pro】100人一括で設定を変更したいが、画面操作では面倒すぎる</span>
+                                <i class="fas fa-plus text-amber-600 transition-transform duration-300 transform"></i>
+                            </button>
+                            <div class="accordion-content bg-white border-t border-amber-100">
+                                <div class="px-6 py-5 text-slate-600 text-sm">
+                                    <div class="mb-3 flex items-center gap-2"><span class="bg-black text-white text-xs font-bold px-2 py-1 rounded"><i class="fas fa-terminal mr-1"></i> PowerShell</span></div>
+                                    <p>管理センターのGUI（画面操作）には限界があります。大量のユーザー処理や高度な設定を行うには、<strong>PowerShell（Microsoft Graph PowerShell）</strong> を使用します。</p>
+                                    <p class="mt-2 text-slate-500 text-xs">例：<code>Connect-MgGraph</code> コマンドで接続し、CSVファイルを読み込んで <code>New-MgUser</code> で一括作成するスクリプトを組むことで、丸1日かかる作業を数分で終わらせることができます。プロの管理者は必ず習得するスキルです。</p>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </div>
+            
+            <footer class="text-center text-slate-500 text-sm pb-10 border-t border-slate-200 pt-8 mt-10">
+                <p>&copy; 2026 Microsoft 365 Admin Study Guide (Pro Edition). Built for IT Professionals.</p>
+                <p class="mt-1">※ 本資料に記載の画面構成や名称（Entra等）はMicrosoft社のアップデートにより随時変更される場合があります。</p>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Accordion Logic (FAQ)
+            const accordionHeaders = document.querySelectorAll('.accordion-header');
+            accordionHeaders.forEach(header => {
+                header.addEventListener('click', () => {
+                    const content = header.nextElementSibling;
+                    const icon = header.querySelector('.fa-plus, .fa-minus');
+                    
+                    if (content.classList.contains('open')) {
+                        content.classList.remove('open');
+                        icon.classList.replace('fa-minus', 'fa-plus');
+                        icon.classList.remove('rotate-180');
+                    } else {
+                        content.classList.add('open');
+                        icon.classList.replace('fa-plus', 'fa-minus');
+                        icon.classList.add('rotate-180');
+                    }
+                });
+            });
+
+            // 2. Filter Logic for FAQ
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active button styles
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-slate-800', 'text-white', 'bg-amber-600', 'text-white');
+                        if(b.getAttribute('data-filter') === 'pro') {
+                            b.classList.add('bg-amber-100', 'text-amber-800');
+                        } else {
+                            b.classList.add('bg-slate-100', 'text-slate-700');
+                        }
+                    });
+
+                    if(btn.getAttribute('data-filter') === 'pro') {
+                        btn.classList.remove('bg-amber-100', 'text-amber-800');
+                        btn.classList.add('bg-amber-600', 'text-white');
+                    } else {
+                        btn.classList.remove('bg-slate-100', 'text-slate-700');
+                        btn.classList.add('bg-slate-800', 'text-white');
+                    }
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    // Filter items
+                    faqItems.forEach(item => {
+                        if (filterValue === 'all' || item.classList.contains(filterValue)) {
+                            item.style.display = 'block';
+                            item.style.opacity = '0';
+                            setTimeout(() => {
+                                item.style.transition = 'opacity 0.3s';
+                                item.style.opacity = '1';
+                            }, 50);
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // 3. Tab Logic for Workflows (Chapter 6)
+            const flowTabBtns = document.querySelectorAll('.flow-tab-btn');
+            const flowContents = document.querySelectorAll('.flow-content');
+
+            flowTabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Reset all buttons
+                    flowTabBtns.forEach(b => {
+                        b.classList.remove('border-blue-600', 'text-blue-600', 'font-bold');
+                        b.classList.add('border-transparent', 'text-slate-500', 'font-medium');
+                    });
+                    // Set active button
+                    btn.classList.remove('border-transparent', 'text-slate-500', 'font-medium');
+                    btn.classList.add('border-blue-600', 'text-blue-600', 'font-bold');
+
+                    const targetId = btn.getAttribute('data-target');
+
+                    // Hide all contents
+                    flowContents.forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    // Show target content
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+
+            // 4. Navigation Highlight Logic
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('.nav-link');
+
+            const observerOptions = {
+                root: null,
+                rootMargin: '-20% 0px -60% 0px',
+                threshold: 0
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const id = entry.target.getAttribute('id');
+                        navLinks.forEach(link => {
+                            link.classList.remove('text-blue-600', 'bg-blue-50', 'font-bold');
+                            link.classList.add('text-slate-600', 'font-medium');
+                            if (link.getAttribute('href') === `#${id}`) {
+                                link.classList.remove('text-slate-600', 'font-medium');
+                                link.classList.add('text-blue-600', 'bg-blue-50', 'font-bold');
+                            }
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
